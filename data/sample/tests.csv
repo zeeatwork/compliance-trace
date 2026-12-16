@@ -1,0 +1,5 @@
+id,requirement,name
+TEST-01,REQ-01,Edit record as jane.placeholder and check audit entry has who/what/when
+TEST-02,REQ-02,Try to delete an audit entry as a regular user and expect denial
+TEST-03,REQ-03,"Open record as user with ""receptionist"" role and expect access denied"
+TEST-04,REQ-04,Mark john.example as leaver and check account disabled next day

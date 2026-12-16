@@ -1,0 +1,4 @@
+id,title,description
+CTRL-01,Audit trail,"Every change to a record is recorded in an audit trail (who, what, when)."
+CTRL-02,Access control,"Only authorized staff can view patient records, and access is removed when staff leave."
+CTRL-03,Retention,Records are kept for a set retention period.

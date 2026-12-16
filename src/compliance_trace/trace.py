@@ -1,11 +1,11 @@
 """Load controls, requirements, tests and evidence and build a trace matrix."""
 
+import csv
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
-
 MISSING = "MISSING"
+LISTS = ("controls", "requirements", "tests", "evidence")
 
 
 @dataclass
@@ -20,9 +20,29 @@ class TraceRow:
         return bool(self.control and self.tests and self.evidence)
 
 
+def _read_csv(path: Path) -> list[dict]:
+    with open(path, newline="", encoding="utf-8") as f:
+        # Drop empty cells so a blank link reads the same as a missing one.
+        return [{k: v for k, v in row.items() if v} for row in csv.DictReader(f)]
+
+
 def load(path: str | Path) -> dict:
-    with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+    """Read a folder of CSV files: controls, requirements, tests, evidence, organization.
+
+    A missing list file counts as an empty list.
+    """
+    folder = Path(path)
+    if not folder.exists():
+        raise FileNotFoundError(f"{folder} does not exist")
+    if not folder.is_dir():
+        raise NotADirectoryError(f"{folder} is not a folder of CSV files")
+    data = {name: _read_csv(folder / f"{name}.csv") for name in LISTS if (folder / f"{name}.csv").exists()}
+    org_file = folder / "organization.csv"
+    if org_file.exists():
+        rows = _read_csv(org_file)
+        if rows and "name" in rows[0]:
+            data["organization"] = rows[0]["name"]
+    return data
 
 
 def build_matrix(data: dict) -> list[TraceRow]:

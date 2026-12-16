@@ -1,0 +1,6 @@
+id,control,text
+REQ-01,CTRL-01,"Each edit to a fake patient record logs the user ID, the field changed and a timestamp."
+REQ-02,CTRL-01,Audit log entries cannot be edited or deleted by regular users.
+REQ-03,CTRL-02,"Only users with the ""clinician"" role can open a fake patient record."
+REQ-04,CTRL-02,A leaver's account is disabled within 1 business day of their end date.
+REQ-05,CTRL-03,Records are kept for 7 years (made-up period) and then flagged for review.
